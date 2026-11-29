@@ -1,0 +1,129 @@
+{
+    "exercise_id": "C03",
+    "block_type": "Decoder",
+    "inputs": [
+        "A",
+        "B",
+        "C"
+    ],
+    "outputs": [
+        "F"
+    ],
+    "gates": [
+        {
+            "id": "G1",
+            "type": "NOT",
+            "in": [
+                "A"
+            ],
+            "out": "nA"
+        },
+        {
+            "id": "G2",
+            "type": "NOT",
+            "in": [
+                "B"
+            ],
+            "out": "nB"
+        },
+        {
+            "id": "G3",
+            "type": "NOT",
+            "in": [
+                "C"
+            ],
+            "out": "nC"
+        },
+        {
+            "id": "G4",
+            "type": "NAND",
+            "in": [
+                "nA",
+                "nB",
+                "nC"
+            ],
+            "out": "Y0_n"
+        },
+        {
+            "id": "G5",
+            "type": "NAND",
+            "in": [
+                "nA",
+                "nB",
+                "C"
+            ],
+            "out": "Y1_n"
+        },
+        {
+            "id": "G6",
+            "type": "NAND",
+            "in": [
+                "nA",
+                "B",
+                "nC"
+            ],
+            "out": "Y2_n"
+        },
+        {
+            "id": "G7",
+            "type": "NAND",
+            "in": [
+                "nA",
+                "B",
+                "C"
+            ],
+            "out": "Y3_n"
+        },
+        {
+            "id": "G8",
+            "type": "NAND",
+            "in": [
+                "A",
+                "nB",
+                "nC"
+            ],
+            "out": "Y4_n"
+        },
+        {
+            "id": "G9",
+            "type": "NAND",
+            "in": [
+                "A",
+                "nB",
+                "C"
+            ],
+            "out": "Y5_n"
+        },
+        {
+            "id": "G10",
+            "type": "NAND",
+            "in": [
+                "A",
+                "B",
+                "nC"
+            ],
+            "out": "Y6_n"
+        },
+        {
+            "id": "G11",
+            "type": "NAND",
+            "in": [
+                "A",
+                "B",
+                "C"
+            ],
+            "out": "Y7_n"
+        },
+        {
+            "id": "G12",
+            "type": "NAND",
+            "in": [
+                "Y1_n",
+                "Y2_n",
+                "Y4_n",
+                "Y7_n"
+            ],
+            "out": "F"
+        }
+    ]
+}
