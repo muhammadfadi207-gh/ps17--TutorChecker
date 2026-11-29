@@ -1,0 +1,28 @@
+{
+    "exercise_id": "C10",
+    "block_type": "FSM",
+    "fsm_type": "Mealy",
+    "title": "15-Unit Coin Vending Machine Controller (Mealy)",
+    "description": "Design a Mealy FSM for a 15-unit coin vending machine with input x (x = 0 represents 5c, x = 1 represents 10c) and output z (dispense). When the accumulated total reaches or exceeds 15c, assert z = 1 and reset to S0 with no change returned.",
+    "states": [
+        "S0",
+        "S5",
+        "S10"
+    ],
+    "state_encoding": {
+        "S0": "00",
+        "S5": "01",
+        "S10": "10"
+    },
+    "reset_state": "S0",
+    "inputs": [
+        "x"
+    ],
+    "outputs": [
+        "z"
+    ],
+    "expected_reference_cost": {
+        "gates": 9,
+        "flip_flops": 2
+    }
+}
