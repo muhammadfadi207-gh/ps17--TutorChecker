@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C01",
+    "level_1_nudge": "Check how your decoder behaves when the control input is turned off—should any output line turn on when the block is disabled?",
+    "level_2_location": "Inspect the four output AND gates driving Y0 through Y3; none of them currently check whether EN is active before asserting an output.",
+    "level_3_explanation": "When (EN, A1, A0) is (0, 0, 0), your circuit sets Y0 to 1, even though a disabled active-high decoder must keep every output at 0. Each output gate currently checks only the address lines and needs an extra condition so nothing turns on when EN is 0."
+}

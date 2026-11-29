@@ -1,0 +1,74 @@
+{
+    "exercise_id": "C01",
+    "block_type": "Decoder",
+    "ground_truth_bug": {
+        "kc_tag": "KC1_Enable_Control",
+        "faulty_component": "G3,G4,G5,G6",
+        "label": "Enable input EN omitted from all four output AND gates"
+    },
+    "inputs": [
+        "EN",
+        "A1",
+        "A0"
+    ],
+    "outputs": [
+        "Y0",
+        "Y1",
+        "Y2",
+        "Y3"
+    ],
+    "gates": [
+        {
+            "id": "G1",
+            "type": "NOT",
+            "in": [
+                "A1"
+            ],
+            "out": "nA1"
+        },
+        {
+            "id": "G2",
+            "type": "NOT",
+            "in": [
+                "A0"
+            ],
+            "out": "nA0"
+        },
+        {
+            "id": "G3",
+            "type": "AND",
+            "in": [
+                "nA1",
+                "nA0"
+            ],
+            "out": "Y0"
+        },
+        {
+            "id": "G4",
+            "type": "AND",
+            "in": [
+                "nA1",
+                "A0"
+            ],
+            "out": "Y1"
+        },
+        {
+            "id": "G5",
+            "type": "AND",
+            "in": [
+                "A1",
+                "nA0"
+            ],
+            "out": "Y2"
+        },
+        {
+            "id": "G6",
+            "type": "AND",
+            "in": [
+                "A1",
+                "A0"
+            ],
+            "out": "Y3"
+        }
+    ]
+}
