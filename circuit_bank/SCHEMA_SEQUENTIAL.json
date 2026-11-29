@@ -1,0 +1,112 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "PS17 Sequential FSM & Counter State-Table Schema (Zero-HDL)",
+    "type": "object",
+    "required": [
+        "exercise_id",
+        "block_type",
+        "fsm_type",
+        "states",
+        "state_encoding",
+        "reset_state",
+        "inputs",
+        "outputs",
+        "transitions"
+    ],
+    "properties": {
+        "exercise_id": {
+            "type": "string",
+            "pattern": "^C(0[1-9]|10)$"
+        },
+        "block_type": {
+            "type": "string",
+            "enum": [
+                "FSM"
+            ]
+        },
+        "fsm_type": {
+            "type": "string",
+            "enum": [
+                "Mealy",
+                "Moore"
+            ]
+        },
+        "states": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 1
+        },
+        "state_encoding": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "string"
+            }
+        },
+        "reset_state": {
+            "type": "string"
+        },
+        "inputs": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 1
+        },
+        "outputs": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 1
+        },
+        "transitions": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "object",
+                "required": [
+                    "next_state",
+                    "output"
+                ],
+                "properties": {
+                    "next_state": {
+                        "type": "string"
+                    },
+                    "output": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "enum": [
+                                0,
+                                1
+                            ]
+                        },
+                        "minItems": 1
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "ground_truth_bug": {
+            "type": "object",
+            "required": [
+                "kc_tag",
+                "faulty_component",
+                "label"
+            ],
+            "properties": {
+                "kc_tag": {
+                    "type": "string"
+                },
+                "faulty_component": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}
