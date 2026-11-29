@@ -1,0 +1,50 @@
+{
+    "exercise_id": "C04",
+    "block_type": "Encoder",
+    "ground_truth_bug": {
+        "kc_tag": "KC4_Priority_Masking_MUX",
+        "faulty_component": "Y0_gate",
+        "label": "Priority mask ~I2 omitted from Y0 logic, causing Y0 = I3 OR I1"
+    },
+    "inputs": [
+        "I3",
+        "I2",
+        "I1",
+        "I0"
+    ],
+    "outputs": [
+        "Y1",
+        "Y0",
+        "V"
+    ],
+    "gates": [
+        {
+            "id": "G1",
+            "type": "OR",
+            "in": [
+                "I3",
+                "I2"
+            ],
+            "out": "Y1"
+        },
+        {
+            "id": "Y0_gate",
+            "type": "OR",
+            "in": [
+                "I3",
+                "I1"
+            ],
+            "out": "Y0"
+        },
+        {
+            "id": "G3",
+            "type": "OR",
+            "in": [
+                "Y1",
+                "I1",
+                "I0"
+            ],
+            "out": "V"
+        }
+    ]
+}

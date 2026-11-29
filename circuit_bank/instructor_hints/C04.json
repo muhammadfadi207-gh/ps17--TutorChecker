@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C04",
+    "level_1_nudge": "Test what happens when both a higher-priority input and a lower-priority input are active simultaneously; does the higher-priority input properly suppress the lower one?",
+    "level_2_location": "Inspect Y0_gate and the signal path driving Y0; lower-priority input I1 is reaching Y0 without being masked by higher-priority input I2.",
+    "level_3_explanation": "When (I3, I2, I1, I0) is (0, 1, 1, 0), I2 has higher priority than I1, so the encoder must output (Y1, Y0) = (1, 0). Because Y0_gate combines I3 and I1 directly without checking whether I2 is inactive, I1 leaks through and forces Y0 to 1, producing (1, 1) instead."
+}

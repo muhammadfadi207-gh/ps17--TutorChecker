@@ -1,0 +1,53 @@
+{
+    "exercise_id": "C05",
+    "block_type": "Encoder",
+    "inputs": [
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+    ],
+    "outputs": [
+        "G3",
+        "G2",
+        "G1",
+        "G0"
+    ],
+    "gates": [
+        {
+            "id": "G_G3",
+            "type": "BUF",
+            "in": [
+                "B3"
+            ],
+            "out": "G3"
+        },
+        {
+            "id": "G_G2",
+            "type": "XOR",
+            "in": [
+                "B3",
+                "B2"
+            ],
+            "out": "G2"
+        },
+        {
+            "id": "G_G1",
+            "type": "XOR",
+            "in": [
+                "B2",
+                "B1"
+            ],
+            "out": "G1"
+        },
+        {
+            "id": "G_G0",
+            "type": "XOR",
+            "in": [
+                "B1",
+                "B0"
+            ],
+            "out": "G0"
+        }
+    ]
+}

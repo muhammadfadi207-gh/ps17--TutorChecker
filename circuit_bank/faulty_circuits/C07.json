@@ -1,0 +1,86 @@
+{
+    "exercise_id": "C07",
+    "block_type": "Multiplexer",
+    "ground_truth_bug": {
+        "kc_tag": "KC3_Active_Low_DeMorgan",
+        "faulty_component": "D1_wire",
+        "label": "MUX data input D1 is tied directly to C instead of nC"
+    },
+    "inputs": [
+        "A",
+        "B",
+        "C"
+    ],
+    "outputs": [
+        "F"
+    ],
+    "gates": [
+        {
+            "id": "G1",
+            "type": "NOT",
+            "in": [
+                "A"
+            ],
+            "out": "nA"
+        },
+        {
+            "id": "G2",
+            "type": "NOT",
+            "in": [
+                "B"
+            ],
+            "out": "nB"
+        },
+        {
+            "id": "G3",
+            "type": "AND",
+            "in": [
+                "nA",
+                "nB",
+                "C"
+            ],
+            "out": "t0"
+        },
+        {
+            "id": "G4",
+            "type": "AND",
+            "in": [
+                "nA",
+                "B",
+                "C"
+            ],
+            "out": "t1"
+        },
+        {
+            "id": "G5",
+            "type": "AND",
+            "in": [
+                "A",
+                "nB",
+                "0"
+            ],
+            "out": "t2"
+        },
+        {
+            "id": "G6",
+            "type": "AND",
+            "in": [
+                "A",
+                "B",
+                "1"
+            ],
+            "out": "t3"
+        },
+        {
+            "id": "G7",
+            "type": "OR",
+            "in": [
+                "t0",
+                "t1",
+                "t2",
+                "t3"
+            ],
+            "out": "F"
+        }
+    ]
+}

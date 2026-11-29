@@ -1,0 +1,58 @@
+{
+    "exercise_id": "C05",
+    "block_type": "Encoder",
+    "ground_truth_bug": {
+        "kc_tag": "KC5_Gate_Operator_Semantics",
+        "faulty_component": "G_G1",
+        "label": "Gate G_G1 driving G1 uses OR instead of XOR"
+    },
+    "inputs": [
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+    ],
+    "outputs": [
+        "G3",
+        "G2",
+        "G1",
+        "G0"
+    ],
+    "gates": [
+        {
+            "id": "G_G3",
+            "type": "BUF",
+            "in": [
+                "B3"
+            ],
+            "out": "G3"
+        },
+        {
+            "id": "G_G2",
+            "type": "XOR",
+            "in": [
+                "B3",
+                "B2"
+            ],
+            "out": "G2"
+        },
+        {
+            "id": "G_G1",
+            "type": "OR",
+            "in": [
+                "B2",
+                "B1"
+            ],
+            "out": "G1"
+        },
+        {
+            "id": "G_G0",
+            "type": "XOR",
+            "in": [
+                "B1",
+                "B0"
+            ],
+            "out": "G0"
+        }
+    ]
+}

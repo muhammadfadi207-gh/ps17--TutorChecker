@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C07",
+    "level_1_nudge": "Check the truth table when (A, B) = (0, 1); does the folded data input have the right polarity for C?",
+    "level_2_location": "Inspect D1_wire feeding the (A=0, B=1) product term in your 4:1 multiplexer; it uses the uninverted signal C instead of its complement.",
+    "level_3_explanation": "For (A, B) = (0, 1), minterm m2 requires F = 1 when C = 0 and m3 requires F = 0 when C = 1. Because D1_wire connects C directly without inversion, the circuit outputs 0 for (0, 1, 0) and 1 for (0, 1, 1), flipping both minterms."
+}

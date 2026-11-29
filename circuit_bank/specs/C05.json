@@ -1,0 +1,25 @@
+{
+    "exercise_id": "C05",
+    "block_type": "Encoder",
+    "title": "4-Bit Binary-to-Gray Code Converter",
+    "description": "Design a 4-bit Binary-to-Gray code converter with binary inputs B3, B2, B1, B0 (B3 = MSB) and Gray code outputs G3, G2, G1, G0 (G3 = MSB). Adjacent 4-bit binary values must map to Gray codes that differ in exactly one bit.",
+    "inputs": [
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+    ],
+    "outputs": [
+        "G3",
+        "G2",
+        "G1",
+        "G0"
+    ],
+    "expected_reference_cost": {
+        "gates": 3,
+        "note": "3 XOR2 gates (excluding buffer)",
+        "flip_flops": 0,
+        "max_fanin": 2,
+        "depth": 1
+    }
+}
