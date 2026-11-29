@@ -1,0 +1,101 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "PS17 Combinational Gate-Level Netlist Schema ",
+    "type": "object",
+    "required": [
+        "exercise_id",
+        "block_type",
+        "inputs",
+        "outputs",
+        "gates"
+    ],
+    "properties": {
+        "exercise_id": {
+            "type": "string",
+            "pattern": "^C(0[1-9]|10)$"
+        },
+        "block_type": {
+            "type": "string",
+            "enum": [
+                "Decoder",
+                "Encoder",
+                "Multiplexer"
+            ]
+        },
+        "inputs": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 1
+        },
+        "outputs": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "minItems": 1
+        },
+        "gates": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "type",
+                    "in",
+                    "out"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "NOT",
+                            "BUF",
+                            "AND",
+                            "OR",
+                            "NAND",
+                            "NOR",
+                            "XOR",
+                            "XNOR"
+                        ]
+                    },
+                    "in": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "minItems": 1
+                    },
+                    "out": {
+                        "type": "string"
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "ground_truth_bug": {
+            "type": "object",
+            "required": [
+                "kc_tag",
+                "faulty_component",
+                "label"
+            ],
+            "properties": {
+                "kc_tag": {
+                    "type": "string"
+                },
+                "faulty_component": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}
