@@ -1,0 +1,27 @@
+TutorChecker BKT Escalation Simulation (Deterministic, Zero-API)
+====================================================================
+Parameters: P(L0)=0.50, P(T)=0.10, P(G)=0.10, P(S)=0.15, Threshold=0.20
+Archetypes: Persistent Novice, Proficient Slip-Prone, Recovering Learner (10 exercises each)
+
+Policy           | Escalation Precision   | False-Escalation Rate | Clicks Saved
+--------------------------------------------------------------------------------
+Always-L1        | N/A (0 escalations)    | 0.0%                  | 0
+Streak-2         | 90.0%                  | 33.3%                 | 9
+Calibrated BKT   | 100.0%                 | 0.0%                  | 9
+
+Per-Archetype Breakdown:
+--------------------------------------------------------------------
+[Always-L1]
+  - Persistent Novice: TP=0, FP=0, TN=0, FN=9 | S1:FAIL->L1, S2:FAIL->L1, S3:FAIL->L1, S4:FAIL->L1, S5:PASS, S6:FAIL->L1, S7:FAIL->L1, S8:FAIL->L1, S9:FAIL->L1, S10:FAIL->L1
+  - Proficient Slip-Prone: TP=0, FP=0, TN=3, FN=0 | S1:PASS, S2:FAIL->L1, S3:FAIL->L1, S4:PASS, S5:PASS, S6:PASS, S7:FAIL->L1, S8:PASS, S9:PASS, S10:PASS
+  - Recovering Learner: TP=0, FP=0, TN=0, FN=3 | S1:FAIL->L1, S2:FAIL->L1, S3:FAIL->L1, S4:PASS, S5:PASS, S6:PASS, S7:PASS, S8:PASS, S9:PASS, S10:PASS
+
+[Streak-2]
+  - Persistent Novice: TP=7, FP=0, TN=0, FN=2 | S1:FAIL->L1, S2:FAIL->L2, S3:FAIL->L2, S4:FAIL->L2, S5:PASS, S6:FAIL->L1, S7:FAIL->L2, S8:FAIL->L2, S9:FAIL->L2, S10:FAIL->L2
+  - Proficient Slip-Prone: TP=0, FP=1, TN=2, FN=0 | S1:PASS, S2:FAIL->L1, S3:FAIL->L2, S4:PASS, S5:PASS, S6:PASS, S7:FAIL->L1, S8:PASS, S9:PASS, S10:PASS
+  - Recovering Learner: TP=2, FP=0, TN=0, FN=1 | S1:FAIL->L1, S2:FAIL->L2, S3:FAIL->L2, S4:PASS, S5:PASS, S6:PASS, S7:PASS, S8:PASS, S9:PASS, S10:PASS
+
+[Calibrated BKT]
+  - Persistent Novice: TP=7, FP=0, TN=0, FN=2 | S1:FAIL->L1, S2:FAIL->L2, S3:FAIL->L2, S4:FAIL->L2, S5:PASS, S6:FAIL->L1, S7:FAIL->L2, S8:FAIL->L2, S9:FAIL->L2, S10:FAIL->L2
+  - Proficient Slip-Prone: TP=0, FP=0, TN=3, FN=0 | S1:PASS, S2:FAIL->L1, S3:FAIL->L1, S4:PASS, S5:PASS, S6:PASS, S7:FAIL->L1, S8:PASS, S9:PASS, S10:PASS
+  - Recovering Learner: TP=2, FP=0, TN=0, FN=1 | S1:FAIL->L1, S2:FAIL->L2, S3:FAIL->L2, S4:PASS, S5:PASS, S6:PASS, S7:PASS, S8:PASS, S9:PASS, S10:PASS
