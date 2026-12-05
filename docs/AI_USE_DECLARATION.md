@@ -7,7 +7,6 @@
 
 ## 1. AI Model(s) and Version(s) Used
 - **Runtime Tutoring LLM (Configurable via `agent/llm_client.py`):**
-  - OpenAI API (`openai==2.44.0`, model & version logged per run in `logs/*.jsonl`, e.g., `gpt-4o-mini` / `mock-tutor v1.0` for offline deterministic testing)
   - Google Gemini API (`google-genai==2.14.0`, model & version logged per run)
 - **Development Assistance:** AI coding assistants were used *only* for boilerplate scaffolding, documentation formatting, and test-harness drafting outside the deterministic reference-oracle core.
 
@@ -36,9 +35,9 @@ All team members have inspected, executed, and verified the reference models, ex
 
 ## Team Sign-Off
 
-| # | Team Member Name | Roll / Student ID | Signature | Date |
+| # | Team Member Name  |           USN     | Signature           | Date         |
 | --- | --- | --- | --- | --- |
-| 1 | `[Member 1 Name]` | `[Roll Number 1]` | `_________________` | `YYYY-MM-DD` |
-| 2 | `[Member 2 Name]` | `[Roll Number 2]` | `_________________` | `YYYY-MM-DD` |
-| 3 | `[Member 3 Name]` | `[Roll Number 3]` | `_________________` | `YYYY-MM-DD` |
-| 4 | `[Member 4 Name]` | `[Roll Number 4]` | `_________________` | `YYYY-MM-DD` |
+| 1 | `Muhammad Fadi` | `1DT25EC086` | `_________________` | `YYYY-MM-DD` |
+| 2 | `Kanchi Aravind Shrenik` | `1DT25EC062` | `_________________` | `YYYY-MM-DD` |
+| 3 | `Kiran Kumar CS` | `1DT25EC068` | `_________________` | `YYYY-MM-DD` |
+| 4 | `Ranjan C Reddy` | `1DT25EC109` | `_________________` | `YYYY-MM-DD` |

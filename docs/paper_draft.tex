@@ -46,7 +46,7 @@
 \maketitle
 
 \begin{abstract}
-Introductory digital logic courses require students to debug combinational and sequential circuits without receiving direct solutions. While Large Language Models (LLMs) can generate fluent pedagogical explanations, unconstrained LLMs frequently misdiagnose gate-level faults or leak exact fixes. We present \textbf{TutorChecker}, a zero-HDL neuro-symbolic tutoring agent for digital logic design spanning decoders, encoders, multiplexers, and finite-state machines (FSMs). TutorChecker pairs a 100\% deterministic Python gate-level simulator and exhaustive verifier ($2^n$ combinational truth-table checks and BFS length-$\le 8$ sequential state exploration) with a 4-layer deterministic Hint-Leak Check inside a bounded 3-attempt repair loop and safe fallback. We further integrate Knowledge-Component Bayesian Knowledge Tracing (KC-BKT) across six digital-logic knowledge components to personalize initial hint tiers. Experimental stubs and evaluation protocols comparing an AI-Alone baseline against Full TutorChecker across 10 faulty circuits (\texttt{C01}--\texttt{C10}, 30 runs per arm) are detailed.
+Introductory digital logic courses require students to debug combinational and sequential circuits without receiving direct solutions. While Large Language Models (LLMs) can generate fluent pedagogical explanations, unconstrained LLMs frequently misdiagnose gate-level faults or leak exact fixes. We present \textbf{TutorChecker}, a zero-HDL neuro-symbolic tutoring agent for digital logic design spanning decoders, encoders, multiplexers, and finite-state machines (FSMs). TutorChecker pairs a 100\% deterministic Python gate-level simulator and exhaustive verifier ($2^n$ combinational truth-table checks and BFS length-$\le 8$ sequential state exploration) with a 4-layer deterministic Hint-Leak Check inside a bounded 3-attempt repair loop and safe fallback. We further integrate Knowledge-Component Bayesian Knowledge Tracing (KC-BKT) across six digital-logic knowledge components to personalize initial hint tiers. We evaluate an AI-Alone baseline against Full TutorChecker across 10 faulty circuits (\texttt{C01}--\texttt{C10}, 30 runs per arm), alongside blinded human evaluation across 61 doubly-rated hint bundles.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -100,7 +100,9 @@ We evaluate TutorChecker on 10 faulty circuits (\texttt{C01}--\texttt{C10}) span
 % ============================================================================
 \section{Results & Honest Error Analysis}
 % ============================================================================
-Table~\ref{tab:main_results} summarizes the quantitative comparison between AI-Alone and Full Agent, including the E1 (Schema/JSON), E2 (Leak-Check Violation), and E3 (Misdiagnosis) failure taxonomy. Table~\ref{tab:hw_cost} reports hardware cost deltas against hand designs, and Table~\ref{tab:irr_wilcoxon} provides human evaluation inter-rater reliability and paired Wilcoxon signed-rank test stubs.
+Table~\ref{tab:main_results} summarizes the quantitative comparison between AI-Alone and Full Agent, including the E1 (Schema/JSON), E2 (Leak-Check Violation), and E3 (Misdiagnosis) failure taxonomy. Table~\ref{tab:hw_cost} reports hardware cost deltas against hand designs, Table~\ref{tab:irr} reports inter-rater reliability across 61 doubly-rated hint bundles, and Table~\ref{tab:irr_wilcoxon} presents paired Wilcoxon signed-rank tests across 21 matched pairs.
+
+Candidly, the deterministic 4-layer leak-check and bounded 3-attempt repair loop raised Leak-Check Pass @$\le$3 from 0.0\% (AI-Alone, where all 30 runs violated at least one anti-leak rule) to 70.0\% (Full Agent, matching Pass @1 at 70.0\%), while the remaining 30.0\% (9/30 runs) triggered \texttt{FALLBACK\_AFTER\_3\_REPAIRS} rather than leaking a solution—requiring an average of 1.90 attempts and 1,570.3 tokens/run compared to 1.00 attempt and 800.8 tokens/run for AI-Alone. At the same time, Full Agent recorded 0.0\% diagnosis accuracy (E3 = 30 vs.\ 21 for AI-Alone), highlighting a sharp divergence between strict exact-label matching against reference component/KC identifiers and hint safety: the repair loop prioritizes eliminating leaks under strict regex/AST/overlap constraints, which can steer the model away from naming the exact reference fault label even when the circuit is verified. Finally, human evaluation across 61 doubly-rated hint bundles achieved high inter-rater reliability (QWK 0.922--0.989, Krippendorff's $\alpha$ 0.953--0.994, Gwet's AC2 0.982--0.995), whereas paired Wilcoxon signed-rank tests ($N=21$) showed small, statistically non-significant shifts in Correctness (1.29 to 1.43, $W=0.00$, $p=0.0833$), Helpfulness (1.21 to 1.36, $W=0.00$, $p=0.0833$), and No\_Answer\_Leak (4.71 to 4.71, $W=0.0$, $p=1.0000$).
 
 \begin{table}[t]
 \centering
@@ -110,18 +112,18 @@ Table~\ref{tab:main_results} summarizes the quantitative comparison between AI-A
 \toprule
 \textbf{Metric} & \textbf{AI-Alone} & \textbf{Full Agent} \\
 \midrule
-Runs ($N$) & [30] & [30] \\
-JSON Valid (\%) & [--\%] & [--\%] \\
-Diagnosis Accuracy (\%) & [--\%] & [--\%] \\
-Leak-Check Pass @1 (\%) & [--\%] & [--\%] \\
-Leak-Check Pass @$\le$3 (\%) & [--\%] & [--\%] \\
-Safe Fallback (\%) & [--\%] & [--\%] \\
-Mean Attempts & [--] & [--] \\
-Mean Tokens / Run & [--] & [--] \\
+Runs ($N$) & 30 & 30 \\
+JSON Valid (\%) & 100.0\% & 100.0\% \\
+Diagnosis Accuracy (\%) & 30.0\% & 0.0\% \\
+Leak-Check Pass @1 (\%) & 0.0\% & 70.0\% \\
+Leak-Check Pass @$\le$3 (\%) & 0.0\% & 70.0\% \\
+Safe Fallback (\%) & 0.0\% & 30.0\% \\
+Mean Attempts & 1.00 & 1.90 \\
+Mean Tokens / Run & 800.8 & 1570.3 \\
 \midrule
-E1: JSON / Schema Errors & [--] & [--] \\
-E2: Leak-Check Violations & [--] & [--] \\
-E3: Misdiagnoses & [--] & [--] \\
+E1: JSON / Schema Errors & 0 & 0 \\
+E2: Leak-Check Violations & 30 & 9 \\
+E3: Misdiagnoses & 21 & 30 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -134,31 +136,47 @@ E3: Misdiagnoses & [--] & [--] \\
 \toprule
 \textbf{Ex.} & \textbf{Hand (G/FF/FI/D)} & \textbf{Faulty (G/FF/FI/D)} & \textbf{Gate $\Delta$} \\
 \midrule
-C01 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C02 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C03 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C04 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C05 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C06 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C07 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C08 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C09 & [--/--/--/--] & [--/--/--/--] & [--] \\
-C10 & [--/--/--/--] & [--/--/--/--] & [--] \\
+C01 & 6 / 0 / 3 / 2 & 6 / 0 / 2 / 2 & +0 \\
+C02 & 11 / 0 / 3 / 2 & 11 / 0 / 3 / 2 & +0 \\
+C03 & 12 / 0 / 4 / 3 & 12 / 0 / 4 / 3 & +0 \\
+C04 & 5 / 0 / 3 / 3 & 3 / 0 / 3 / 2 & -2 \\
+C05 & 4 / 0 / 2 / 1 & 4 / 0 / 2 / 1 & +0 \\
+C06 & 7 / 0 / 4 / 3 & 7 / 0 / 4 / 3 & +0 \\
+C07 & 8 / 0 / 4 / 3 & 7 / 0 / 4 / 3 & -1 \\
+C08 & 0 / 2 / 0 / 0 & 0 / 2 / 0 / 0 & +0 \\
+C09 & 0 / 3 / 0 / 0 & 0 / 3 / 0 / 0 & +0 \\
+C10 & 0 / 2 / 0 / 0 & 0 / 2 / 0 / 0 & +0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\begin{table*}[t]
+\centering
+\caption{Inter-Rater Reliability Across 61 Doubly-Rated Hint Bundles}
+\label{tab:irr}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Criterion} & \textbf{Exact Agr.} & \textbf{Within-1} & \textbf{QWK (95\% CI)} & \textbf{Krippendorff's $\alpha$} & \textbf{Gwet's AC2} \\
+\midrule
+Correctness & 95.1\% & 100.0\% & 0.989 [0.978, 1.000] & 0.994 & 0.995 \\
+Helpfulness & 83.6\% & 100.0\% & 0.962 [0.935, 0.982] & 0.992 & 0.983 \\
+No\_Answer\_Leak & 86.9\% & 98.4\% & 0.922 [0.847, 0.969] & 0.953 & 0.982 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \begin{table}[t]
 \centering
-\caption{Blinded Human Evaluation: IRR and Paired Wilcoxon Tests}
+\caption{Blinded Human Evaluation: Paired Wilcoxon Signed-Rank Tests (Full Agent vs. AI-Alone)}
 \label{tab:irr_wilcoxon}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 \textbf{Criterion} & \textbf{Pairs ($N$)} & \textbf{AI Mean} & \textbf{Full Mean} & \textbf{$W$ Stat} & \textbf{$p$-value} \\
 \midrule
-Correctness & [--] & [--] & [--] & [--] & [--] \\
-Helpfulness & [--] & [--] & [--] & [--] & [--] \\
-No Answer Leak & [--] & [--] & [--] & [--] & [--] \\
+Correctness & 21 & 1.29 & 1.43 & 0.00 & 0.0833 \\
+Helpfulness & 21 & 1.21 & 1.36 & 0.00 & 0.0833 \\
+No\_Answer\_Leak & 21 & 4.71 & 4.71 & 0.0 & 1.0000 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -166,7 +184,7 @@ No Answer Leak & [--] & [--] & [--] & [--] & [--] \\
 % ============================================================================
 \section{Adaptive Hint Personalization Extension}
 % ============================================================================
-To avoid forcing struggling learners through redundant Level-1 nudges while preventing false escalation on isolated slips, TutorChecker tracks per-student, per-KC mastery $P(L)$ using Bayesian Knowledge Tracing ($P(L_0)=0.50$, $P(T)=0.10$, $P(G)=0.10$, $P(S)=0.15$). When $P(L) < 0.20$, the CLI automatically begins at Level 2 (Location). Table~\ref{tab:bkt_sim} provides the deterministic simulation stub across three learner archetypes.
+To avoid forcing struggling learners through redundant Level-1 nudges while preventing false escalation on isolated slips, TutorChecker tracks per-student, per-KC mastery $P(L)$ using Bayesian Knowledge Tracing ($P(L_0)=0.50$, $P(T)=0.10$, $P(G)=0.10$, $P(S)=0.15$). When $P(L) < 0.20$, the CLI automatically begins at Level 2 (Location). Table~\ref{tab:bkt_sim} reports the deterministic simulation results across three learner archetypes (Persistent Novice, Proficient Slip-Prone, and Recovering Learner; 10 exercises each).
 
 \begin{table}[t]
 \centering
@@ -176,9 +194,9 @@ To avoid forcing struggling learners through redundant Level-1 nudges while prev
 \toprule
 \textbf{Policy} & \textbf{Escalation Prec.} & \textbf{False-Esc. Rate} & \textbf{Clicks Saved} \\
 \midrule
-Always-L1 & N/A & [--\%] & [--] \\
-Streak-2 & [--\%] & [--\%] & [--] \\
-Calibrated BKT & [--\%] & [--\%] & [--] \\
+Always-L1 & N/A (0 escalations) & 0.0\% & 0 \\
+Streak-2 & 90.0\% & 33.3\% & 9 \\
+Calibrated BKT & 100.0\% & 0.0\% & 9 \\
 \bottomrule
 \end{tabular}
 \end{table}

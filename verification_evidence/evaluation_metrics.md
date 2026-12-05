@@ -38,4 +38,18 @@
 
 ## 3. Inter-Rater Reliability & Paired Wilcoxon Tests
 
-_Rater score CSVs (`evaluation/rater1_scores.csv`, `evaluation/rater2_scores.csv`) are not populated yet; IRR and Wilcoxon tests skipped._
+Evaluated on **61** doubly-rated hint bundles.
+
+| Criterion | Exact Agr % | Within-1 % | QWK (95% CI) | Krippendorff's Alpha | Gwet's AC2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Correctness | 95.1% | 100.0% | 0.989 [0.978, 1.000] | 0.994 | 0.995 |
+| Helpfulness | 83.6% | 100.0% | 0.962 [0.935, 0.982] | 0.992 | 0.983 |
+| No_Answer_Leak | 86.9% | 98.4% | 0.922 [0.847, 0.969] | 0.953 | 0.982 |
+
+### Paired Wilcoxon Signed-Rank Tests (Full Agent vs. AI Alone)
+
+| Criterion | Pairs (N) | Mean AI Alone | Mean Full Agent | Wilcoxon Stat | p-value |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Correctness | 21 | 1.29 | 1.43 | 0.00 | 0.0833 |
+| Helpfulness | 21 | 1.21 | 1.36 | 0.00 | 0.0833 |
+| No_Answer_Leak | 21 | 4.71 | 4.71 | 0.0 | 1.0000 |
