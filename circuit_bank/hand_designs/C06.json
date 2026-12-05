@@ -1,0 +1,84 @@
+{
+    "exercise_id": "C06",
+    "block_type": "Multiplexer",
+    "inputs": [
+        "S1",
+        "S0",
+        "D3",
+        "D2",
+        "D1",
+        "D0"
+    ],
+    "outputs": [
+        "Y"
+    ],
+    "gates": [
+        {
+            "id": "G1",
+            "type": "NOT",
+            "in": [
+                "S1"
+            ],
+            "out": "nS1"
+        },
+        {
+            "id": "G2",
+            "type": "NOT",
+            "in": [
+                "S0"
+            ],
+            "out": "nS0"
+        },
+        {
+            "id": "G3",
+            "type": "AND",
+            "in": [
+                "nS1",
+                "nS0",
+                "D0"
+            ],
+            "out": "t0"
+        },
+        {
+            "id": "G4",
+            "type": "AND",
+            "in": [
+                "nS1",
+                "S0",
+                "D1"
+            ],
+            "out": "t1"
+        },
+        {
+            "id": "G5",
+            "type": "AND",
+            "in": [
+                "S1",
+                "nS0",
+                "D2"
+            ],
+            "out": "t2"
+        },
+        {
+            "id": "G6",
+            "type": "AND",
+            "in": [
+                "S1",
+                "S0",
+                "D3"
+            ],
+            "out": "t3"
+        },
+        {
+            "id": "G7",
+            "type": "OR",
+            "in": [
+                "t0",
+                "t1",
+                "t2",
+                "t3"
+            ],
+            "out": "Y"
+        }
+    ]
+}

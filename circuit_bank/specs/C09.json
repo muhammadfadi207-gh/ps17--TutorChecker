@@ -1,0 +1,41 @@
+{
+    "exercise_id": "C09",
+    "block_type": "FSM",
+    "fsm_type": "Moore",
+    "is_counter": true,
+    "title": "Mod-6 Synchronous Up-Counter with Enable",
+    "description": "Design a Mod-6 synchronous up-counter with active-high enable en and 3-bit state outputs (Q2, Q1, Q0). When en = 0, the counter holds its current state. When en = 1, it counts S0 -> S1 -> S2 -> S3 -> S4 -> S5 -> S0, and unused states S6 and S7 transition safely to S0. Output is the state's 3-bit value after transition.",
+    "states": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+    ],
+    "state_encoding": {
+        "S0": "000",
+        "S1": "001",
+        "S2": "010",
+        "S3": "011",
+        "S4": "100",
+        "S5": "101",
+        "S6": "110",
+        "S7": "111"
+    },
+    "reset_state": "S0",
+    "inputs": [
+        "en"
+    ],
+    "outputs": [
+        "Q2",
+        "Q1",
+        "Q0"
+    ],
+    "expected_reference_cost": {
+        "gates": 16,
+        "flip_flops": 3
+    }
+}

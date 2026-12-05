@@ -1,0 +1,20 @@
+{
+    "exercise_id": "C03",
+    "block_type": "Decoder",
+    "title": "Function-on-Decoder F(A, B, C) = sum m(1, 2, 4, 7) using Active-Low 3:8 Decoder",
+    "description": "Implement the Boolean function F(A, B, C) = sum m(1, 2, 4, 7), where A is the MSB, using an active-low 3-to-8 decoder (outputs Y0_n..Y7_n) and a single output gate. Output F must be 1 when (A, B, C) represents minterms 1, 2, 4, or 7, and 0 otherwise.",
+    "inputs": [
+        "A",
+        "B",
+        "C"
+    ],
+    "outputs": [
+        "F"
+    ],
+    "expected_reference_cost": {
+        "gates": 12,
+        "flip_flops": 0,
+        "max_fanin": 4,
+        "depth": 3
+    }
+}

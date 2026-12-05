@@ -1,0 +1,27 @@
+{
+    "exercise_id": "C02",
+    "block_type": "Decoder",
+    "title": "3:8 Active-Low Decoder",
+    "description": "Design a 3-to-8 active-low decoder with inputs (A2, A1, A0), where A2 is the MSB, and active-low outputs Y0_n..Y7_n. Output Yi_n must be 0 if and only if the binary value of (A2, A1, A0) equals i (for i = 0..7), and all other outputs must be 1.",
+    "inputs": [
+        "A2",
+        "A1",
+        "A0"
+    ],
+    "outputs": [
+        "Y0_n",
+        "Y1_n",
+        "Y2_n",
+        "Y3_n",
+        "Y4_n",
+        "Y5_n",
+        "Y6_n",
+        "Y7_n"
+    ],
+    "expected_reference_cost": {
+        "gates": 11,
+        "flip_flops": 0,
+        "max_fanin": 3,
+        "depth": 2
+    }
+}

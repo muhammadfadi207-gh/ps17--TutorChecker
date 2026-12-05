@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C10",
+    "level_1_nudge": "Check what happens when a user inserts a larger coin while the machine already holds a partial balance near the target.",
+    "level_2_location": "Inspect the transition S10,1 in your vending machine table; inserting a 10c coin from that state neither dispenses nor resets.",
+    "level_3_explanation": "When the machine already holds 10c and receives another 10c coin, the total reaches 20c, which meets the 15c threshold. Because no change is returned, the machine must assert the dispense output and clear the accumulated balance rather than staying stuck."
+}

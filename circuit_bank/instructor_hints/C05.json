@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C05",
+    "level_1_nudge": "Check your Gray code outputs when two adjacent binary input bits are both 1—does every output bit still toggle when expected?",
+    "level_2_location": "Inspect gate G_G1 driving output G1; its logic operator does not return 0 when both B2 and B1 are 1.",
+    "level_3_explanation": "When (B3, B2, B1, B0) is (0, 1, 1, 0), B2 and B1 are equal, so Gray bit G1 should be 0. Because G_G1 uses an inclusive-OR operator instead of checking for inequality, it outputs 1 whenever either or both inputs are high, breaking the single-bit adjacency property of Gray code."
+}

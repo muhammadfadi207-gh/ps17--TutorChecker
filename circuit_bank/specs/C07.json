@@ -1,0 +1,20 @@
+{
+    "exercise_id": "C07",
+    "block_type": "Multiplexer",
+    "title": "Function-on-MUX F(A,B,C) = sum m(1,2,6,7)",
+    "description": "Implement the 3-variable Boolean function F(A, B, C) = sum m(1, 2, 6, 7) using a gate-level 4-to-1 multiplexer with select inputs S1 = A and S0 = B, and folded data inputs derived from C and constants 0 and 1.",
+    "inputs": [
+        "A",
+        "B",
+        "C"
+    ],
+    "outputs": [
+        "F"
+    ],
+    "expected_reference_cost": {
+        "gates": 8,
+        "flip_flops": 0,
+        "max_fanin": 4,
+        "depth": 3
+    }
+}

@@ -1,0 +1,101 @@
+{
+    "exercise_id": "C09",
+    "block_type": "FSM",
+    "fsm_type": "Moore",
+    "is_counter": true,
+    "states": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+    ],
+    "state_encoding": {
+        "S0": "000",
+        "S1": "001",
+        "S2": "010",
+        "S3": "011",
+        "S4": "100",
+        "S5": "101",
+        "S6": "110",
+        "S7": "111"
+    },
+    "reset_state": "S0",
+    "inputs": [
+        "en"
+    ],
+    "outputs": [
+        "Q2",
+        "Q1",
+        "Q0"
+    ],
+    "transitions": {
+        "S0,0": {
+            "next_state": "S0",
+            "output": [0, 0, 0]
+        },
+        "S0,1": {
+            "next_state": "S1",
+            "output": [0, 0, 1]
+        },
+        "S1,0": {
+            "next_state": "S1",
+            "output": [0, 0, 1]
+        },
+        "S1,1": {
+            "next_state": "S2",
+            "output": [0, 1, 0]
+        },
+        "S2,0": {
+            "next_state": "S2",
+            "output": [0, 1, 0]
+        },
+        "S2,1": {
+            "next_state": "S3",
+            "output": [0, 1, 1]
+        },
+        "S3,0": {
+            "next_state": "S3",
+            "output": [0, 1, 1]
+        },
+        "S3,1": {
+            "next_state": "S4",
+            "output": [1, 0, 0]
+        },
+        "S4,0": {
+            "next_state": "S4",
+            "output": [1, 0, 0]
+        },
+        "S4,1": {
+            "next_state": "S5",
+            "output": [1, 0, 1]
+        },
+        "S5,0": {
+            "next_state": "S5",
+            "output": [1, 0, 1]
+        },
+        "S5,1": {
+            "next_state": "S0",
+            "output": [0, 0, 0]
+        },
+        "S6,0": {
+            "next_state": "S6",
+            "output": [1, 1, 0]
+        },
+        "S6,1": {
+            "next_state": "S0",
+            "output": [0, 0, 0]
+        },
+        "S7,0": {
+            "next_state": "S7",
+            "output": [1, 1, 1]
+        },
+        "S7,1": {
+            "next_state": "S0",
+            "output": [0, 0, 0]
+        }
+    }
+}

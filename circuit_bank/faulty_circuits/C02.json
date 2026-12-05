@@ -1,0 +1,130 @@
+{
+    "exercise_id": "C02",
+    "block_type": "Decoder",
+    "ground_truth_bug": {
+        "kc_tag": "KC2_Bit_Ordering",
+        "faulty_component": "G4,G5,G6,G7,G8,G9,G10,G11",
+        "label": "MSB A2 and LSB A0 swapped when wiring output NAND gates"
+    },
+    "inputs": [
+        "A2",
+        "A1",
+        "A0"
+    ],
+    "outputs": [
+        "Y0_n",
+        "Y1_n",
+        "Y2_n",
+        "Y3_n",
+        "Y4_n",
+        "Y5_n",
+        "Y6_n",
+        "Y7_n"
+    ],
+    "gates": [
+        {
+            "id": "G1",
+            "type": "NOT",
+            "in": [
+                "A2"
+            ],
+            "out": "nA2"
+        },
+        {
+            "id": "G2",
+            "type": "NOT",
+            "in": [
+                "A1"
+            ],
+            "out": "nA1"
+        },
+        {
+            "id": "G3",
+            "type": "NOT",
+            "in": [
+                "A0"
+            ],
+            "out": "nA0"
+        },
+        {
+            "id": "G4",
+            "type": "NAND",
+            "in": [
+                "nA0",
+                "nA1",
+                "nA2"
+            ],
+            "out": "Y0_n"
+        },
+        {
+            "id": "G5",
+            "type": "NAND",
+            "in": [
+                "nA0",
+                "nA1",
+                "A2"
+            ],
+            "out": "Y1_n"
+        },
+        {
+            "id": "G6",
+            "type": "NAND",
+            "in": [
+                "nA0",
+                "A1",
+                "nA2"
+            ],
+            "out": "Y2_n"
+        },
+        {
+            "id": "G7",
+            "type": "NAND",
+            "in": [
+                "nA0",
+                "A1",
+                "A2"
+            ],
+            "out": "Y3_n"
+        },
+        {
+            "id": "G8",
+            "type": "NAND",
+            "in": [
+                "A0",
+                "nA1",
+                "nA2"
+            ],
+            "out": "Y4_n"
+        },
+        {
+            "id": "G9",
+            "type": "NAND",
+            "in": [
+                "A0",
+                "nA1",
+                "A2"
+            ],
+            "out": "Y5_n"
+        },
+        {
+            "id": "G10",
+            "type": "NAND",
+            "in": [
+                "A0",
+                "A1",
+                "nA2"
+            ],
+            "out": "Y6_n"
+        },
+        {
+            "id": "G11",
+            "type": "NAND",
+            "in": [
+                "A0",
+                "A1",
+                "A2"
+            ],
+            "out": "Y7_n"
+        }
+    ]
+}

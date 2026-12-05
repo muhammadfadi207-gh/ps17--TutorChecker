@@ -1,0 +1,23 @@
+{
+    "exercise_id": "C06",
+    "block_type": "Multiplexer",
+    "title": "4:1 Multiplexer (AND-OR Gate Level)",
+    "description": "Design a 4-to-1 multiplexer at the AND-OR gate level with select inputs S1, S0 (S1 = MSB), data inputs D3, D2, D1, D0, and output Y. Output Y must equal D0 when (S1, S0) = (0, 0), D1 when (0, 1), D2 when (1, 0), and D3 when (1, 1).",
+    "inputs": [
+        "S1",
+        "S0",
+        "D3",
+        "D2",
+        "D1",
+        "D0"
+    ],
+    "outputs": [
+        "Y"
+    ],
+    "expected_reference_cost": {
+        "gates": 7,
+        "flip_flops": 0,
+        "max_fanin": 4,
+        "depth": 3
+    }
+}

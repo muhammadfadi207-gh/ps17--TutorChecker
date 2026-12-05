@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C06",
+    "level_1_nudge": "Verify each select code routes only its matching data input to the output, especially when the upper select bit is 1.",
+    "level_2_location": "Inspect product-term gate G5 for data input D2; its S0 select polarity is inverted, causing it to activate on the wrong select code.",
+    "level_3_explanation": "When (S1, S0) is (1, 0), the multiplexer must select D2, but G5 receives S0 instead of its complement, so D2 is blocked and Y stays 0. Meanwhile, when (S1, S0) is (1, 1), both G5 and G6 are enabled simultaneously, allowing D2 to corrupt Y even when D3 should be selected."
+}

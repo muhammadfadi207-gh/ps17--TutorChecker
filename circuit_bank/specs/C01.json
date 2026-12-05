@@ -1,0 +1,23 @@
+{
+    "exercise_id": "C01",
+    "block_type": "Decoder",
+    "title": "2:4 Active-High Decoder with Active-High Enable",
+    "description": "Design a 2-to-4 decoder with an active-high enable EN and active-high outputs Y0..Y3. When EN = 0, all outputs must be 0. When EN = 1, the output corresponding to binary (A1, A0) must be 1 and the other three outputs must be 0.",
+    "inputs": [
+        "EN",
+        "A1",
+        "A0"
+    ],
+    "outputs": [
+        "Y0",
+        "Y1",
+        "Y2",
+        "Y3"
+    ],
+    "expected_reference_cost": {
+        "gates": 6,
+        "flip_flops": 0,
+        "max_fanin": 3,
+        "depth": 2
+    }
+}

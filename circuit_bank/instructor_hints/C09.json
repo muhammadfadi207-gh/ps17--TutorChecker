@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C09",
+    "level_1_nudge": "Walk through the full counting sequence with enable held active and check whether every valid count value is visited before wrapping.",
+    "level_2_location": "Look closely at the transition S4,1 in your state table; when enabled from that state, the counter jumps prematurely instead of advancing.",
+    "level_3_explanation": "A Mod-6 up-counter must step through six distinct states from zero through five before returning to zero. By wrapping early out of the fourth count state, your design behaves like a Mod-5 counter and never reaches the fifth count value when enabled."
+}

@@ -1,0 +1,53 @@
+{
+    "exercise_id": "C08",
+    "block_type": "FSM",
+    "fsm_type": "Mealy",
+    "ground_truth_bug": {
+        "kc_tag": "KC6_Sequential_State_Transitions",
+        "faulty_component": "S2,1",
+        "label": "Non-overlapping reset to S0 instead of S1 on detecting 101"
+    },
+    "states": [
+        "S0",
+        "S1",
+        "S2"
+    ],
+    "state_encoding": {
+        "S0": "00",
+        "S1": "01",
+        "S2": "10"
+    },
+    "reset_state": "S0",
+    "inputs": [
+        "x"
+    ],
+    "outputs": [
+        "z"
+    ],
+    "transitions": {
+        "S0,0": {
+            "next_state": "S0",
+            "output": [0]
+        },
+        "S0,1": {
+            "next_state": "S1",
+            "output": [0]
+        },
+        "S1,0": {
+            "next_state": "S2",
+            "output": [0]
+        },
+        "S1,1": {
+            "next_state": "S1",
+            "output": [0]
+        },
+        "S2,0": {
+            "next_state": "S0",
+            "output": [0]
+        },
+        "S2,1": {
+            "next_state": "S0",
+            "output": [1]
+        }
+    }
+}

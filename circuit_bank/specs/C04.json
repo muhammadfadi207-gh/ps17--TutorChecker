@@ -1,0 +1,23 @@
+{
+    "exercise_id": "C04",
+    "block_type": "Encoder",
+    "title": "4:2 Priority Encoder with Valid Output",
+    "description": "Design a 4-to-2 priority encoder with active-high inputs I3, I2, I1, I0 (priority I3 > I2 > I1 > I0) and outputs Y1, Y0, V. Outputs (Y1, Y0) encode the binary index of the highest-priority active input, and V is 1 whenever at least one input is 1 (otherwise Y1=Y0=V=0).",
+    "inputs": [
+        "I3",
+        "I2",
+        "I1",
+        "I0"
+    ],
+    "outputs": [
+        "Y1",
+        "Y0",
+        "V"
+    ],
+    "expected_reference_cost": {
+        "gates": 5,
+        "flip_flops": 0,
+        "max_fanin": 3,
+        "depth": 3
+    }
+}

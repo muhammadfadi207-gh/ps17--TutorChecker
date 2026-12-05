@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C02",
+    "level_1_nudge": "Test your decoder with asymmetric input patterns like 001 and 100. Check whether the active output matches the intended bit significance.",
+    "level_2_location": "Inspect the output NAND gates G4 through G11 driving Y0_n through Y7_n. The MSB signal A2 and LSB signal A0 are swapped across these output gates.",
+    "level_3_explanation": "Because A2 is the most significant bit and A0 is the least significant bit, swapping them reverses the bit order in the decoded address. For example, input (1, 0, 0) asserts Y1_n instead of Y4_n, and input (0, 0, 1) asserts Y4_n instead of Y1_n. Verify which input bit represents weight 4 versus weight 1 on each output gate."
+}

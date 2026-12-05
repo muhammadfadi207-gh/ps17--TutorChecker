@@ -1,0 +1,62 @@
+{
+    "exercise_id": "C04",
+    "block_type": "Encoder",
+    "inputs": [
+        "I3",
+        "I2",
+        "I1",
+        "I0"
+    ],
+    "outputs": [
+        "Y1",
+        "Y0",
+        "V"
+    ],
+    "gates": [
+        {
+            "id": "G1",
+            "type": "OR",
+            "in": [
+                "I3",
+                "I2"
+            ],
+            "out": "Y1"
+        },
+        {
+            "id": "G2",
+            "type": "NOT",
+            "in": [
+                "I2"
+            ],
+            "out": "nI2"
+        },
+        {
+            "id": "G3",
+            "type": "AND",
+            "in": [
+                "nI2",
+                "I1"
+            ],
+            "out": "t1"
+        },
+        {
+            "id": "Y0_gate",
+            "type": "OR",
+            "in": [
+                "I3",
+                "t1"
+            ],
+            "out": "Y0"
+        },
+        {
+            "id": "G5",
+            "type": "OR",
+            "in": [
+                "Y1",
+                "I1",
+                "I0"
+            ],
+            "out": "V"
+        }
+    ]
+}

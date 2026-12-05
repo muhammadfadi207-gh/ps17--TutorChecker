@@ -1,0 +1,6 @@
+{
+    "exercise_id": "C08",
+    "level_1_nudge": "Test your sequence detector with an overlapping bit stream like 10101 and check whether it still recognizes the second pattern.",
+    "level_2_location": "Inspect the transition for S2,1 in your state table; after detecting the final bit, the machine returns to the wrong state.",
+    "level_3_explanation": "When the detector finishes matching 101, that final 1 can also serve as the first bit of a new 101 pattern. Resetting all the way back to the initial idle state discards that trailing 1, so an overlapping sequence like 10101 misses the second detection."
+}

@@ -1,0 +1,28 @@
+{
+    "exercise_id": "C08",
+    "block_type": "FSM",
+    "fsm_type": "Mealy",
+    "title": "Overlapping 101 Serial Sequence Detector (Mealy)",
+    "description": "Design a Mealy finite-state machine that detects the overlapping serial bit pattern '101' on input x. Output z is 1 on the transition where the third bit of '101' is received, and 0 otherwise. Overlapping sequences such as '10101' must assert z = 1 on both the third and fifth bits.",
+    "states": [
+        "S0",
+        "S1",
+        "S2"
+    ],
+    "state_encoding": {
+        "S0": "00",
+        "S1": "01",
+        "S2": "10"
+    },
+    "reset_state": "S0",
+    "inputs": [
+        "x"
+    ],
+    "outputs": [
+        "z"
+    ],
+    "expected_reference_cost": {
+        "gates": 3,
+        "flip_flops": 2
+    }
+}

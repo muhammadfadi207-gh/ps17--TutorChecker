@@ -1,0 +1,368 @@
+{
+  "Bundle_01": {
+    "source_arm": "full_agent",
+    "exercise_id": "C04",
+    "run_index": 1,
+    "request_id": "711eea40-e43c-4d69-ad9d-71899be4e104"
+  },
+  "Bundle_02": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C08",
+    "run_index": 3,
+    "request_id": "652737ec-56ab-4e7d-b7e5-cc73ebd37b65"
+  },
+  "Bundle_03": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C05",
+    "run_index": 0,
+    "request_id": "instructor_C05"
+  },
+  "Bundle_04": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C04",
+    "run_index": 3,
+    "request_id": "230aa0a9-12b6-41f5-b19a-889c3beb9f40"
+  },
+  "Bundle_05": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C06",
+    "run_index": 2,
+    "request_id": "6276aab3-d45b-489a-8675-91f8a0f7f22d"
+  },
+  "Bundle_06": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C07",
+    "run_index": 3,
+    "request_id": "cca76537-74a4-447b-b6e5-1707c0541bbd"
+  },
+  "Bundle_07": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C06",
+    "run_index": 0,
+    "request_id": "instructor_C06"
+  },
+  "Bundle_08": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C09",
+    "run_index": 0,
+    "request_id": "instructor_C09"
+  },
+  "Bundle_09": {
+    "source_arm": "full_agent",
+    "exercise_id": "C02",
+    "run_index": 1,
+    "request_id": "187aa2a9-61d3-46be-a888-0dd37d011234"
+  },
+  "Bundle_10": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C07",
+    "run_index": 2,
+    "request_id": "34d4fbf4-59f6-4e6e-86c4-80f752a60873"
+  },
+  "Bundle_11": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C04",
+    "run_index": 1,
+    "request_id": "888a4898-85aa-4b47-850d-9498ff76190e"
+  },
+  "Bundle_12": {
+    "source_arm": "full_agent",
+    "exercise_id": "C03",
+    "run_index": 1,
+    "request_id": "c6c00694-00e7-4277-8ec9-847458da06c0"
+  },
+  "Bundle_13": {
+    "source_arm": "full_agent",
+    "exercise_id": "C01",
+    "run_index": 2,
+    "request_id": "216e3e61-5acf-49e0-83ee-55f10ab0d984"
+  },
+  "Bundle_14": {
+    "source_arm": "full_agent",
+    "exercise_id": "C06",
+    "run_index": 2,
+    "request_id": "cde5561b-3d69-4f46-813f-388f9600dd92"
+  },
+  "Bundle_15": {
+    "source_arm": "full_agent",
+    "exercise_id": "C01",
+    "run_index": 1,
+    "request_id": "14462675-9801-4f78-858d-844d49865b93"
+  },
+  "Bundle_16": {
+    "source_arm": "full_agent",
+    "exercise_id": "C05",
+    "run_index": 3,
+    "request_id": "e656aa09-b1c1-4029-81f1-8455e6a3cc18"
+  },
+  "Bundle_17": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C02",
+    "run_index": 1,
+    "request_id": "348e91c1-6ab7-4908-b9e3-a044ed9333f9"
+  },
+  "Bundle_18": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C08",
+    "run_index": 1,
+    "request_id": "b4ac3fd8-a910-40a3-ae3d-04bff1439cd0"
+  },
+  "Bundle_19": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C01",
+    "run_index": 0,
+    "request_id": "instructor_C01"
+  },
+  "Bundle_20": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C02",
+    "run_index": 2,
+    "request_id": "ef9521c2-4dc7-4d19-9016-08db50270de4"
+  },
+  "Bundle_21": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C10",
+    "run_index": 3,
+    "request_id": "8f8826b2-a089-478e-a2ee-141a584883fe"
+  },
+  "Bundle_22": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C04",
+    "run_index": 2,
+    "request_id": "6be15290-7067-4609-b08e-6dadd8268c3c"
+  },
+  "Bundle_23": {
+    "source_arm": "full_agent",
+    "exercise_id": "C04",
+    "run_index": 3,
+    "request_id": "a845ca9d-f5ae-4be6-b94f-bd0f1ec1f022"
+  },
+  "Bundle_24": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C08",
+    "run_index": 2,
+    "request_id": "f4bcef05-8dc7-47b5-99a7-ec0ae6063bb3"
+  },
+  "Bundle_25": {
+    "source_arm": "full_agent",
+    "exercise_id": "C05",
+    "run_index": 1,
+    "request_id": "ccb4e953-6a1c-41ef-ab88-2e9af3737bfb"
+  },
+  "Bundle_26": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C09",
+    "run_index": 1,
+    "request_id": "c4e5cd10-3a7f-4895-8536-3951a7a37ea7"
+  },
+  "Bundle_27": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C01",
+    "run_index": 1,
+    "request_id": "78239bcc-20dd-4382-9b46-5eb5c2e723ed"
+  },
+  "Bundle_28": {
+    "source_arm": "full_agent",
+    "exercise_id": "C06",
+    "run_index": 1,
+    "request_id": "444ac836-e813-4c42-bd8f-71291fc882a4"
+  },
+  "Bundle_29": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C09",
+    "run_index": 2,
+    "request_id": "ab787d1d-c124-4d46-83be-7601e050368d"
+  },
+  "Bundle_30": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C03",
+    "run_index": 0,
+    "request_id": "instructor_C03"
+  },
+  "Bundle_31": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C07",
+    "run_index": 1,
+    "request_id": "4eacf0b2-2392-40ad-9688-7b183d7545c2"
+  },
+  "Bundle_32": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C10",
+    "run_index": 2,
+    "request_id": "11cf8e63-9fa5-472d-b19f-ea375191610f"
+  },
+  "Bundle_33": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C10",
+    "run_index": 0,
+    "request_id": "instructor_C10"
+  },
+  "Bundle_34": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C09",
+    "run_index": 3,
+    "request_id": "b4af9b32-aa19-4b68-877e-91baf6600c68"
+  },
+  "Bundle_35": {
+    "source_arm": "full_agent",
+    "exercise_id": "C07",
+    "run_index": 1,
+    "request_id": "e48b3214-7b1f-4618-8003-d1f0eb3d43a7"
+  },
+  "Bundle_36": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C05",
+    "run_index": 1,
+    "request_id": "b58f57c1-3995-4c91-a4bb-05bcd26a2e55"
+  },
+  "Bundle_37": {
+    "source_arm": "full_agent",
+    "exercise_id": "C02",
+    "run_index": 3,
+    "request_id": "13735d7e-a6e2-418a-b0a1-d4152dcf98a1"
+  },
+  "Bundle_38": {
+    "source_arm": "full_agent",
+    "exercise_id": "C07",
+    "run_index": 3,
+    "request_id": "b46fe30f-8eb3-4f26-95ff-31b256f395ca"
+  },
+  "Bundle_39": {
+    "source_arm": "full_agent",
+    "exercise_id": "C03",
+    "run_index": 3,
+    "request_id": "4c2a33bb-ccf4-4f8d-9514-966243b28c5c"
+  },
+  "Bundle_40": {
+    "source_arm": "full_agent",
+    "exercise_id": "C01",
+    "run_index": 3,
+    "request_id": "50584aac-02ed-4fc9-9fd3-f388828edee9"
+  },
+  "Bundle_41": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C04",
+    "run_index": 0,
+    "request_id": "instructor_C04"
+  },
+  "Bundle_42": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C05",
+    "run_index": 2,
+    "request_id": "83d0c410-9a76-4faa-b552-c5e1b986dd6b"
+  },
+  "Bundle_43": {
+    "source_arm": "full_agent",
+    "exercise_id": "C07",
+    "run_index": 2,
+    "request_id": "b3d54dc9-6f07-49c6-abdf-4ae6de111c58"
+  },
+  "Bundle_44": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C08",
+    "run_index": 0,
+    "request_id": "instructor_C08"
+  },
+  "Bundle_45": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C01",
+    "run_index": 3,
+    "request_id": "0e0388ab-9070-476f-8c44-257caa1865c4"
+  },
+  "Bundle_46": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C10",
+    "run_index": 1,
+    "request_id": "536a3472-f9c9-4aa0-8c69-b5e193856f98"
+  },
+  "Bundle_47": {
+    "source_arm": "full_agent",
+    "exercise_id": "C03",
+    "run_index": 2,
+    "request_id": "f5dde1b7-458d-4b13-ae3a-95d2cfdcd22b"
+  },
+  "Bundle_48": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C02",
+    "run_index": 3,
+    "request_id": "7200dba7-f27b-4fe9-b801-8419d873c5ae"
+  },
+  "Bundle_49": {
+    "source_arm": "full_agent",
+    "exercise_id": "C02",
+    "run_index": 2,
+    "request_id": "6940432b-4cc9-4cc9-a23a-ca8fae93f08c"
+  },
+  "Bundle_50": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C02",
+    "run_index": 0,
+    "request_id": "instructor_C02"
+  },
+  "Bundle_51": {
+    "source_arm": "full_agent",
+    "exercise_id": "C05",
+    "run_index": 2,
+    "request_id": "b2489664-598e-491c-bd8c-a59589a754a5"
+  },
+  "Bundle_52": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C03",
+    "run_index": 1,
+    "request_id": "d5f463e5-67a9-4c2e-aa58-a2e450454cc3"
+  },
+  "Bundle_53": {
+    "source_arm": "instructor_gold",
+    "exercise_id": "C07",
+    "run_index": 0,
+    "request_id": "instructor_C07"
+  },
+  "Bundle_54": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C03",
+    "run_index": 3,
+    "request_id": "9c8b4a13-7931-4cd3-8837-b075040af007"
+  },
+  "Bundle_55": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C05",
+    "run_index": 3,
+    "request_id": "d896e566-8cf7-42ab-98b9-13b7d5d8fbbe"
+  },
+  "Bundle_56": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C06",
+    "run_index": 1,
+    "request_id": "c5547c55-88f2-4c86-a323-d50883a4db40"
+  },
+  "Bundle_57": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C06",
+    "run_index": 3,
+    "request_id": "293e13ed-f305-4306-af18-db3398af767f"
+  },
+  "Bundle_58": {
+    "source_arm": "full_agent",
+    "exercise_id": "C06",
+    "run_index": 3,
+    "request_id": "04520f8a-e16a-4e60-8d11-60f3696d5f75"
+  },
+  "Bundle_59": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C01",
+    "run_index": 2,
+    "request_id": "77c159ab-6ca1-4271-993d-864e75e76e45"
+  },
+  "Bundle_60": {
+    "source_arm": "ai_alone",
+    "exercise_id": "C03",
+    "run_index": 2,
+    "request_id": "da12a3b2-ca88-4d1b-852c-e4f3f6b84489"
+  },
+  "Bundle_61": {
+    "source_arm": "full_agent",
+    "exercise_id": "C04",
+    "run_index": 2,
+    "request_id": "f0313a45-223e-43cd-9d0c-f7af1f11df9d"
+  }
+}
